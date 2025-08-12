@@ -329,6 +329,25 @@ section {
   color: var(--color-secondary);
 }
 
+/* Typewriter effect styling */
+#typed-text {
+  display: inline-block;
+  /* Ensure the typed text has a minimum width to avoid shifting */
+  min-width: 250px;
+}
+
+.cursor {
+  display: inline-block;
+  color: var(--color-secondary);
+  font-weight: 400;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .hero h1 {

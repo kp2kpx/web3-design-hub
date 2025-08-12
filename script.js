@@ -42,4 +42,41 @@ document.addEventListener('DOMContentLoaded', () => {
       navbar.classList.remove('scrolled');
     }
   });
+
+  // Typewriter effect for hero heading
+  const typedPhrases = [
+    "Design the Future of the Web",
+    "Join the Web3 Revolution",
+    "Create Decentralized Interfaces"
+  ];
+  let typedIndex = 0;
+  let charIndex = 0;
+  const typedText = document.getElementById('typed-text');
+
+  function type() {
+    const currentPhrase = typedPhrases[typedIndex];
+    if (charIndex < currentPhrase.length) {
+      typedText.textContent += currentPhrase.charAt(charIndex);
+      charIndex++;
+      setTimeout(type, 100);
+    } else {
+      // pause before erasing
+      setTimeout(erase, 2000);
+    }
+  }
+
+  function erase() {
+    if (charIndex > 0) {
+      typedText.textContent = typedPhrases[typedIndex].substring(0, charIndex - 1);
+      charIndex--;
+      setTimeout(erase, 50);
+    } else {
+      // move to next phrase
+      typedIndex = (typedIndex + 1) % typedPhrases.length;
+      setTimeout(type, 500);
+    }
+  }
+
+  // start typing after a short delay to allow reveal animation to begin
+  setTimeout(type, 1500);
 });
